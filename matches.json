@@ -22,10 +22,10 @@
       "round": 3,
       "team1": "Burger Kings",
       "team2": "JingleHell",
-      "score1": null,
-      "score2": null,
-      "winner": null,
-      "status": "upcoming"
+      "score1": 2,
+      "score2": 0,
+      "winner": "Burger Kings",
+      "status": "Completed"
     }
   ],
   "groupB": [
@@ -33,10 +33,10 @@
       "round": 1,
       "team1": "Odinsons",
       "team2": "Blitzkrieger",
-      "score1": null,
-      "score2": null,
-      "winner": null,
-      "status": "upcoming"
+      "score1": 2,
+      "score2": 0,
+      "winner": "Odinsons",
+      "status": "Completed"
     },
     {
       "round": 2,

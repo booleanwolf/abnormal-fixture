@@ -9,33 +9,33 @@
     },
     {
       "team": "Burger Kings",
-      "rounds_won": 0,
-      "round_diff": 0,
-      "total_kills": 0,
-      "win_point": 0
+      "rounds_won": 26,
+      "round_diff": 10,
+      "total_kills": 161,
+      "win_point": 115.2
     },
     {
       "team": "JingleHell",
-      "rounds_won": 0,
-      "round_diff": 0,
-      "total_kills": 0,
-      "win_point": 0
+      "rounds_won": 16,
+      "round_diff": -10,
+      "total_kills": 143,
+      "win_point": -13.4
     }
   ],
   "B": [
     {
       "team": "Odinsons",
-      "rounds_won": 0,
-      "round_diff": 0,
-      "total_kills": 0,
-      "win_point": 0
+      "rounds_won": 26,
+      "round_diff": 10,
+      "total_kills": 166,
+      "win_point": 116.2
     },
     {
       "team": "Blitzkrieger",
-      "rounds_won": 0,
-      "round_diff": 0,
-      "total_kills": 0,
-      "win_point": 0
+      "rounds_won": 16,
+      "round_diff": -10,
+      "total_kills": 135,
+      "win_point": -15
     },
     {
       "team": "Baap Er Hotel",
