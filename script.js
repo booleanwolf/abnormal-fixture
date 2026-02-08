@@ -1,8 +1,8 @@
 // Configuration for point calculation weights
 const WEIGHTS = {
-    rounds_won: 3,      // Weight for rounds won
-    round_diff: 2,      // Weight for round difference
-    total_kills: 0.5,   // Weight for total kills
+    rounds_won: 0.5,      // Weight for rounds won
+    round_diff: 5,      // Weight for round difference
+    total_kills: 0.2,   // Weight for total kills
     win_point: 10       // Weight for win points (match wins)
 };
 
