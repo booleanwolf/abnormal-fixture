@@ -1,0 +1,60 @@
+{
+  "groupA": [
+    {
+      "round": 1,
+      "team1": "Dhongsholla",
+      "team2": "Burger Kings",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    },
+    {
+      "round": 2,
+      "team1": "JingleHell",
+      "team2": "Dhongsholla",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    },
+    {
+      "round": 3,
+      "team1": "Burger Kings",
+      "team2": "JingleHell",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    }
+  ],
+  "groupB": [
+    {
+      "round": 1,
+      "team1": "Odinsons",
+      "team2": "Blitzkrieger",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    },
+    {
+      "round": 2,
+      "team1": "Baap Er Hotel",
+      "team2": "Odinsons",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    },
+    {
+      "round": 3,
+      "team1": "Blitzkrieger",
+      "team2": "Baap Er Hotel",
+      "score1": null,
+      "score2": null,
+      "winner": null,
+      "status": "upcoming"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "A": [
+    {
+      "team": "Dhongsholla",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    },
+    {
+      "team": "Burger Kings",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    },
+    {
+      "team": "JingleHell",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    }
+  ],
+  "B": [
+    {
+      "team": "Odinsons",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    },
+    {
+      "team": "Blitzkrieger",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    },
+    {
+      "team": "Baap Er Hotel",
+      "rounds_won": 0,
+      "round_diff": 0,
+      "total_kills": 0,
+      "win_point": 0
+    }
+  ]
+}

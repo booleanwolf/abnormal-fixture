@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">4th ABNORMAL ADMIRALS VALORANT SHOWDOWN</h1>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#standings" class="nav-link active" data-page="standings">Standings</a></li>
+                <li class="nav-item"><a href="#teams" class="nav-link" data-page="teams">Teams</a></li>
+                <li class="nav-item"><a href="#group-matches" class="nav-link" data-page="group-matches">Group Matches</a></li>
+                <li class="nav-item"><a href="#knockout" class="nav-link" data-page="knockout">Knockout Stage</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Standings Page -->
+        <section id="standings-page" class="page active">
+            <h2 class="page-title">Group Standings</h2>
+            
+            <div class="groups-vertical-container">
+                <div class="group-standings">
+                    <h3 class="group-title">Group A</h3>
+                    <div class="table-container">
+                        <table class="standings-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Team</th>
+                                    <th>Rounds Won</th>
+                                    <th>Round Diff</th>
+                                    <th>Total Kills</th>
+                                    <th>Win Points</th>
+                                    <th>Total Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="group-a-table">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="group-standings">
+                    <h3 class="group-title">Group B</h3>
+                    <div class="table-container">
+                        <table class="standings-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Team</th>
+                                    <th>Rounds Won</th>
+                                    <th>Round Diff</th>
+                                    <th>Total Kills</th>
+                                    <th>Win Points</th>
+                                    <th>Total Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="group-b-table">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teams Page -->
+        <section id="teams-page" class="page">
+            <h2 class="page-title">Team Rosters</h2>
+            
+            <div class="teams-container" id="teams-container">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Group Matches Page -->
+        <section id="group-matches-page" class="page">
+            <h2 class="page-title">Group Stage Matches</h2>
+            
+            <div class="groups-container">
+                <div class="group-matches">
+                    <h3 class="group-title">Group A</h3>
+                    <div id="group-a-matches" class="matches-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="group-matches">
+                    <h3 class="group-title">Group B</h3>
+                    <div id="group-b-matches" class="matches-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knockout Page -->
+        <section id="knockout-page" class="page">
+            <h2 class="page-title">Knockout Stage - Double Elimination</h2>
+            
+            <div class="tournament-bracket">
+                <!-- Upper Bracket -->
+                <div class="upper-section">
+                    <div class="bracket-round">
+                        <div class="round-title">Round 1</div>
+                        <div class="matchups">
+                            <div class="bracket-match" id="upper-r1-m1">
+                                <div class="bracket-team">
+                                    <span class="team-name">1st in Group A</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                                <div class="bracket-team">
+                                    <span class="team-name">2nd in Group B</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                            </div>
+                            <div class="bracket-match" id="upper-r1-m2">
+                                <div class="bracket-team">
+                                    <span class="team-name">1st in Group B</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                                <div class="bracket-team">
+                                    <span class="team-name">2nd in Group A</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-round">
+                        <div class="round-title">Upper Final</div>
+                        <div class="matchups">
+                            <div class="bracket-match" id="upper-final">
+                                <div class="bracket-team">
+                                    <span class="team-name">Winner of 1</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                                <div class="bracket-team">
+                                    <span class="team-name">Winner of 2</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower Bracket -->
+                <div class="lower-section">
+                    <div class="bracket-round">
+                        <div class="round-title">Losers Semifinal</div>
+                        <div class="matchups">
+                            <div class="bracket-match" id="lower-r1-m1">
+                                <div class="bracket-team">
+                                    <span class="team-name">Loser of 1</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                                <div class="bracket-team">
+                                    <span class="team-name">Loser of 2</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-round">
+                        <div class="round-title">Losers Final</div>
+                        <div class="matchups">
+                            <div class="bracket-match" id="lower-r2">
+                                <div class="bracket-team">
+                                    <span class="team-name">Loser of 4</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                                <div class="bracket-team">
+                                    <span class="team-name">Winner of Losers R1</span>
+                                    <span class="team-score">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grand Final -->
+                <div class="grand-final-section">
+                    <div class="round-title">Grand Final</div>
+                    <div class="bracket-match grand-final-match" id="grand-final">
+                        <div class="bracket-team">
+                            <span class="team-name">Winner of Upper Bracket</span>
+                            <span class="team-score">-</span>
+                        </div>
+                        <div class="bracket-team">
+                            <span class="team-name">Winner of Lower Bracket</span>
+                            <span class="team-score">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "upperBracket": {
+    "semiFinal1": {
+      "team1": "1st in Group A",
+      "team2": "2nd in Group B",
+      "score1": null,
+      "score2": null,
+      "winner": null
+    },
+    "semiFinal2": {
+      "team1": "1st in Group B",
+      "team2": "2nd in Group A",
+      "score1": null,
+      "score2": null,
+      "winner": null
+    },
+    "final": {
+      "team1": "Winner of Match 1",
+      "team2": "Winner of Match 2",
+      "score1": null,
+      "score2": null,
+      "winner": null
+    }
+  },
+  "lowerBracket": {
+    "round1Match1": {
+      "team1": "Loser of Match 1",
+      "team2": "Loser of Match 2",
+      "score1": null,
+      "score2": null,
+      "winner": null
+    },
+    "semiFinal": {
+      "team1": "Loser of Upper Semi",
+      "team2": "Winner of Lower R1",
+      "score1": null,
+      "score2": null,
+      "winner": null
+    }
+  },
+  "grandFinal": {
+    "team1": "Winner of Upper Bracket",
+    "team2": "Winner of Lower Bracket",
+    "score1": null,
+    "score2": null,
+    "winner": null
+  }
+}
