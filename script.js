@@ -1,10 +1,13 @@
 // Configuration for point calculation weights
 const WEIGHTS = {
-    rounds_won: 0.5,      // Weight for rounds won
-    round_diff: 5,      // Weight for round difference
-    total_kills: 0.2,   // Weight for total kills
-    win_point: 10       // Weight for win points (match wins)
+    round_diff: 10,     // Weight for round difference (Total Round Diff * 10)
+    rounds_won: 1,      // Weight for rounds won (Total Rounds * 1)
+    total_kills: 0.2,   // Weight for total kills (Total Kills * 0.2)
+    win_point: 0        // Win points used for sorting only, not in calculation
 };
+
+// Note: Round Point = (round_diff * 10) + (rounds_won * 1) + (total_kills * 0.2)
+// Sorting priority: 1. Win Points (map wins), 2. Round Points
 
 // Group configurations
 const GROUPS = {
@@ -17,6 +20,7 @@ let standingsData = {};
 let matchResults = {};
 let knockoutData = {};
 let teamsData = {};
+let playerStats = [];
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', async () => {
@@ -24,6 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadData();
     renderStandings();
     renderTeams();
+    renderPlayerStats();
     renderGroupMatches();
     renderKnockoutBracket();
 });
@@ -73,6 +78,11 @@ async function loadData() {
         // Load teams data
         const teamsResponse = await fetch('team_info.json');
         teamsData = await teamsResponse.json();
+        
+        // Load player stats
+        const statsResponse = await fetch('player_stats.csv');
+        const statsText = await statsResponse.text();
+        playerStats = parseCSV(statsText);
     } catch (error) {
         console.error('Error loading data:', error);
         // Initialize with empty data if files don't exist
@@ -80,6 +90,7 @@ async function loadData() {
         matchResults = initializeMatches();
         knockoutData = initializeKnockout();
         teamsData = { teams: [] };
+        playerStats = [];
     }
 }
 
@@ -94,7 +105,7 @@ function initializeStandings() {
             round_diff: 0,
             total_kills: 0,
             win_point: 0,
-            total_point: 0
+            round_point: 0
         }));
     });
     
@@ -177,13 +188,13 @@ function initializeKnockout() {
     };
 }
 
-// Calculate total points for a team
-function calculateTotalPoints(team) {
+// Calculate round points for a team (not total points)
+// Round Point = (Total Round Diff * 10) + (Total Rounds * 1) + (Total Kills * 0.2)
+function calculateRoundPoints(team) {
     return (
-        team.rounds_won * WEIGHTS.rounds_won +
         team.round_diff * WEIGHTS.round_diff +
-        team.total_kills * WEIGHTS.total_kills +
-        team.win_point * WEIGHTS.win_point
+        team.rounds_won * WEIGHTS.rounds_won +
+        team.total_kills * WEIGHTS.total_kills
     );
 }
 
@@ -193,17 +204,20 @@ function renderStandings() {
         const tableBody = document.getElementById(`group-${group.toLowerCase()}-table`);
         tableBody.innerHTML = '';
         
-        // Calculate total points and sort
+        // Calculate round points for each team
         const teams = standingsData[group] || [];
         teams.forEach(team => {
-            team.total_point = calculateTotalPoints(team);
+            team.round_point = calculateRoundPoints(team);
         });
         
+        // Sort by: 1. Win Points (descending), 2. Round Points (descending)
         teams.sort((a, b) => {
-            if (b.total_point !== a.total_point) return b.total_point - a.total_point;
-            if (b.win_point !== a.win_point) return b.win_point - a.win_point;
-            if (b.round_diff !== a.round_diff) return b.round_diff - a.round_diff;
-            return b.rounds_won - a.rounds_won;
+            // Primary sort: Win Points (map wins)
+            if (b.win_point !== a.win_point) {
+                return b.win_point - a.win_point;
+            }
+            // Secondary sort: Round Points
+            return b.round_point - a.round_point;
         });
         
         // Render rows
@@ -220,11 +234,75 @@ function renderStandings() {
                 <td>${team.round_diff > 0 ? '+' : ''}${team.round_diff}</td>
                 <td>${team.total_kills}</td>
                 <td>${team.win_point}</td>
-                <td>${team.total_point.toFixed(1)}</td>
+                <td>${team.round_point.toFixed(1)}</td>
             `;
             
             tableBody.appendChild(row);
         });
+    });
+}
+
+// Parse CSV data
+function parseCSV(csvText) {
+    const lines = csvText.trim().split('\n');
+    const headers = lines[0].split(',');
+    const players = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+        const values = lines[i].split(',');
+        const player = {
+            rank: parseInt(values[0]),
+            player: values[1],
+            team: values[2],
+            maps: parseInt(values[3]),
+            avgACS: parseInt(values[4]),
+            kills: parseInt(values[5]),
+            deaths: parseInt(values[6]),
+            assists: parseInt(values[7]),
+            kdRatio: parseFloat(values[8]),
+            firstBloods: parseInt(values[9])
+        };
+        players.push(player);
+    }
+    
+    return players;
+}
+
+// Render player statistics
+function renderPlayerStats() {
+    const tableBody = document.getElementById('player-stats-table');
+    tableBody.innerHTML = '';
+    
+    if (!playerStats || playerStats.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="10" class="loading">No player statistics available</td></tr>';
+        return;
+    }
+    
+    playerStats.forEach(player => {
+        const row = document.createElement('tr');
+        
+        // Determine K/D class
+        let kdClass = '';
+        if (player.kdRatio >= 1.2) {
+            kdClass = 'high-kd';
+        } else if (player.kdRatio < 0.8) {
+            kdClass = 'low-kd';
+        }
+        
+        row.innerHTML = `
+            <td>${player.rank}</td>
+            <td>${player.player}</td>
+            <td>${player.team}</td>
+            <td>${player.maps}</td>
+            <td>${player.avgACS}</td>
+            <td>${player.kills}</td>
+            <td>${player.deaths}</td>
+            <td>${player.assists}</td>
+            <td class="${kdClass}">${player.kdRatio.toFixed(2)}</td>
+            <td>${player.firstBloods}</td>
+        `;
+        
+        tableBody.appendChild(row);
     });
 }
 

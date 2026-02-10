@@ -25,10 +25,10 @@
   "B": [
     {
       "team": "Odinsons",
-      "rounds_won": 26,
-      "round_diff": 10,
-      "total_kills": 166,
-      "win_point": 2
+      "rounds_won": 53,
+      "round_diff": 15,
+      "total_kills": 361,
+      "win_point": 4
     },
     {
       "team": "Blitzkrieger",
@@ -39,9 +39,9 @@
     },
     {
       "team": "Baap Er Hotel",
-      "rounds_won": 0,
-      "round_diff": 0,
-      "total_kills": 0,
+      "rounds_won": 22,
+      "round_diff": -5,
+      "total_kills": 176,
       "win_point": 0
     }
   ]
